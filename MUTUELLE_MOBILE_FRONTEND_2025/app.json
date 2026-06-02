@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Mutuelle",
+    "slug": "mutuelle-mobile-enspy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/app-icon.jpg",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/app-icon.jpg",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-icon.jpg",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.kevinenels.MutuelleApp"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-asset"
+    ],
+    "owner": "kevinenels",
+    "extra": {
+      "eas": {
+        "projectId": "8068b6c7-756e-4a32-a0b7-af8741a1008e"
+      }
+    }
+  }
+}

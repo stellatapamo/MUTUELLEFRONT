@@ -1,0 +1,758 @@
+Conflict 1:
+--------- HEAD ---------
+import { useLoans } from "../../hooks/useLoan"; // ✅ Added hook for loans
+--------- REMOTE ---------
+import { useAssistanceTypes } from "../../hooks/useAssistance"; // NEW IMPORT
+import { useTransactions } from "../../hooks/useTransaction"; // ✅ Pour compter les emprunts réels
+======================
+
+Conflict 2:
+--------- HEAD ---------
+=======
+import type { BorrowingCeilingInterval } from "../../types/context.types";
+import { BorrowingCeilingIntervals } from "../../components/BorrowingCeilingIntervals";
+import { getProgressColor } from "../../utils/colorUtils";
+import { ScreenHeader } from "../../components/ui";
+>>>>>>> b5e4d24e04a6a8b1e80060e6f22709e9f55d3c72
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+
+// 🔧 Helper Functions
+const formatMoney = (amount: any): string => {
+  if (amount === undefined || amount === null) return '0 FCFA';
+  const num = typeof amount === 'number' ? amount : parseFloat(amount);
+  if (isNaN(num)) return '0 FCFA';
+  return `${num.toLocaleString('fr-FR')} FCFA`;
+};
+
+const formatDate = (dateString: string | undefined | null): string => {
+  if (!dateString) return 'N/A';
+  const date = new Date(dateString);
+  return date.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
+};
+
+// 🎨 Status Badge Component
+interface StatusBadgeProps {
+  status: boolean;
+  type: 'global' | 'inscription' | 'solidarity';
+}
+
+const StatusBadge: React.FC<StatusBadgeProps> = ({ status, type }) => {
+  const backgroundColor = status ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)';
+  const textColor = status ? '#059669' : '#DC2626';
+  const borderColor = status ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)';
+  const icon = status ? 'checkmark-circle' : 'alert-circle';
+  const text = status ? 'En règle' : 'Non à jour';
+
+  return (
+    <View style={[styles.statusBadge, { backgroundColor, borderColor, borderWidth: 1 }]}>
+      <Ionicons name={icon} size={16} color={textColor} />
+      <Text style={[styles.statusText, { color: textColor }]}>{text}</Text>
+    </View>
+  );
+};
+
+// 💰 Financial Summary Component
+interface FinancialSummaryProps {
+  savings: number;
+  interest: number;
+}
+
+const FinancialSummary: React.FC<FinancialSummaryProps> = ({ savings, interest }) => {
+  return (
+    <View style={styles.summaryContainer}>
+      <LinearGradient
+        colors={['#2563EB', '#1E40AF']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.summaryGradient}
+      >
+        <View style={styles.summaryGrid}>
+          <View style={styles.summaryItem}>
+            <Text style={styles.summaryLabel}>Épargne</Text>
+            <Text style={styles.summaryValue}>
+              {formatMoney(savings)}
+            </Text>
+          </View>
+
+          <View style={styles.summaryDivider} />
+
+          <View style={styles.summaryItem}>
+            <Text style={styles.summaryLabel}>Dette ( Emprunt)</Text>
+            <Text style={styles.summaryValue}>
+              {formatMoney(interest)}
+            </Text>
+          </View>
+        </View>
+      </LinearGradient>
+    </View>
+  );
+};
+
+// 💳 Financial Card Component
+interface FinancialCardProps {
+  title: string;
+  value: string;
+  subtitle?: string;
+  icon: string;
+  color: string;
+  progress?: number;
+  style?: any;
+}
+
+const FinancialCard: React.FC<FinancialCardProps> = ({
+  title,
+  value,
+  subtitle,
+  icon,
+  color,
+  progress,
+  style,
+}) => {
+  return (
+    <View style={[styles.financialCard, style]}>
+      <View style={styles.cardContent}>
+        <View style={styles.cardHeader}>
+          <View style={[styles.cardIcon, { backgroundColor: `${color}15` }]}>
+            <Ionicons name={icon as any} size={22} color={color} />
+          </View>
+          <Text style={styles.cardTitle}>{title}</Text>
+        </View>
+
+        <View style={styles.cardBody}>
+          <Text style={[styles.cardValue, { color: '#1F2937' }]}>{value}</Text>
+          {subtitle && <Text style={styles.cardSubtitle}>{subtitle}</Text>}
+
+          {progress !== undefined && (
+            <View style={styles.progressContainer}>
+              <View style={styles.progressBar}>
+                <View
+                  style={[
+                    styles.progressFill,
+                    { width: `${Math.min(progress, 100)}%`, backgroundColor: color },
+                  ]}
+                />
+              </View>
+              <Text style={styles.progressText}>{Math.round(progress)}%</Text>
+            </View>
+          )}
+        </View>
+      </View>
+    </View>
+  );
+};
+
+// ⚡ Quick Action Card Component
+interface QuickActionCardProps {
+  title: string;
+  subtitle: string;
+  icon: string;
+  color: string;
+  onPress: () => void;
+}
+
+const QuickActionCard: React.FC<QuickActionCardProps> = ({
+  title,
+  subtitle,
+  icon,
+  color,
+  onPress,
+}) => {
+  return (
+    <TouchableOpacity style={styles.quickActionCard} onPress={onPress} activeOpacity={0.7}>
+      <View style={styles.quickActionContent}>
+        <View style={[styles.quickActionIcon, { backgroundColor: `${color}15` }]}>
+          <Ionicons name={icon as any} size={24} color={color} />
+        </View>
+        <View style={styles.quickActionInfo}>
+          <Text style={styles.quickActionTitle}>{title}</Text>
+          <Text style={styles.quickActionSubtitle}>{subtitle}</Text>
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+};
+
+// 📱 Composant principal
+export default function MemberDashboardScreen() {
+  const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
+
+  // --- 1. Top Level Hooks (Always called) ---
+  const { data: user } = useCurrentUser();
+  const { data: member, isLoading: loadingMember, error, refetch } = useMemberDetailByUser(user?.id?.toString() || "");
+  const { data: fullMemberData, isLoading: loadingFinance } = useMemberFinance(member?.id?.toString() || "");
+  const { data: memberAccount, isLoading: loadingAccount } = useMemberAccountByMemberId(member?.id?.toString() || "");
+<<<<<<< HEAD
+  const { data: memberLoans } = useLoans({ accountMemberId: member?.id });
+  const { data: config } = useMutuelleConfig();
+  const { data: currentExercise } = useCurrentExercise();
+  const { data: session } = useCurrentSession();
+--------- REMOTE ---------
+// ✅ Récupérer les transactions pour compter les emprunts réels en fallback
+  const { data: transactionsRaw } = useTransactions({ memberId: user?.id });
+
+  // Extraire les données financières avec une robustesse maximale
+  const financeData = React.useMemo(() => {
+    // 1. La source la plus fiable pour un membre est le résultat de /members/me (donnees_financieres)
+    if ((member as any)?.donnees_financieres) return (member as any).donnees_financieres;
+
+    // 2. Tenter depuis le résultat complet de useMemberFinance (si autorisé par le backend)
+    if (fullMemberData) {
+      return fullMemberData.data
+    }
+
+    // 3. Fallback sur l'objet membre lui-même (certains champs peuvent y être directement)
+    return member || {};
+  }, [fullMemberData, member]);
+
+
+  // Données de secours issues du compte réel
+  const backupAccount = React.useMemo(() => {
+    return memberAccount || {};
+  }, [memberAccount]);
+
+  const { data: config } = useMutuelleConfig();
+  const appContext = useAppContext();
+
+  const { data: currentExercise, isLoading: exerciseLoading } = useCurrentExercise();
+
+  // Détecter la session la plus pertinente
+  const { data: session, isLoading: sessionLoading } = useCurrentSession();
+
+  // Calcul du statut "En règle"
+  const sessionSolidarityAmount = session?.solidarityAmount || config?.solidarityAmount || 0;
+  const isEnRegle = !!(member?.isActive && (member?.unpaidRegistrationAmount === 0) && ((member?.solidarityAmount || 0) >= sessionSolidarityAmount));
+
+  const { data: assistanceTypes } = useAssistanceTypes();
+  const [showAssistanceModal, setShowAssistanceModal] = useState(false);
+  const [showInscriptionModal, setShowInscriptionModal] = useState(false);
+======================
+
+Conflict 3:
+--------- HEAD ---------
+=======
+  const handleHistoryPress = () => navigation.navigate('Historique' as never);
+
+
+  const isDataLoading = loadingMember || (!!member && (loadingFinance || loadingAccount));
+>>>>>>> b5e4d24e04a6a8b1e80060e6f22709e9f55d3c72
+
+
+
+
+  // 🔽 MOVED LOGIC START 🔽
+  const userName = user?.nom_complet || user?.first_name || "Membre";
+  const firstName = userName.split(' ')[0] || "Membre";
+
+  // Calcul précis de la progression d'inscription basé sur les montants
+  const totalInscription = toNumber(member?.registrationAmount) || toNumber(config?.registrationFeeAmount) || 10000;
+  const resteInscription = toNumber(member?.unpaidRegistrationAmount) || 0;
+  const payeInscription = Math.max(0, totalInscription - resteInscription);
+
+  const inscriptionProgress = totalInscription > 0
+    ? (payeInscription / totalInscription) * 100
+    : 0;
+
+  // Calcul correct de la progression solidarité
+  const isExemptFromSolidarity = React.useMemo(() => {
+    if (!member?.createdAt || !session?.date_creation) return false;
+    return new Date(member.createdAt) > new Date(session.date_creation);
+  }, [member?.createdAt, session?.date_creation]);
+
+  // Si exempté, le montant attendu est 0, sinon c'est le montant normal
+  const sessionSolidarityAmountVal = session?.solidarityAmount || config?.solidarityAmount || 0;
+  const montantSolidariteAttendu = isExemptFromSolidarity
+    ? 0
+    : (toNumber(financeData?.solidarite?.montant_solidarite_session_courante) || sessionSolidarityAmountVal || 1);
+
+  const montantSolidaritePaye = toNumber(financeData?.solidarite?.montant_paye_session_courante) || 0;
+
+  // Utiliser les données du compte membre (interface admin) en priorité
+  const epargneTotal = (memberAccount as any)?.savingAmount ?? (member as any)?.savingAmount ?? financeData?.epargne?.epargne_totale ?? 0;
+  const solidariteTotal = (memberAccount as any)?.solidarityAmount ?? (member as any)?.solidarityAmount ?? montantSolidaritePaye;
+
+  // Si exempté, progression = 100% (considéré comme réglé)
+  // Sinon calcul normal
+  const solidarityProgress = isExemptFromSolidarity
+    ? 100
+    : (solidariteTotal * 100) / (montantSolidariteAttendu > 0 ? montantSolidariteAttendu : 1);
+
+  const borrowingPotential = (savings: number) => {
+    if (savings <= 500000) return savings * 5;
+    if (savings <= 1000000) return savings * 4;
+    if (savings <= 1500000) return savings * 3;
+    if (savings <= 2000000) return savings * 2;
+    return savings * 1.5;
+  };
+
+  const maxEmpruntable = borrowingPotential(epargneTotal);
+
+  // ✅ Compter les emprunts réels depuis les transactions comme fallback
+  const loansCountFromTransactions = React.useMemo(() => {
+    if (!transactionsRaw || !Array.isArray(transactionsRaw)) return 0;
+
+    // Compter les transactions de type EMPRUNT uniques
+    const loanTransactions = transactionsRaw.filter((t: any) =>
+      t.transactionType === 'EMPRUNT' || t.type === 'EMPRUNT'
+    );
+
+    console.log("💰 [MemberDashboard] Loan transactions found:", loanTransactions.length);
+    return loanTransactions.length;
+  }, [transactionsRaw]);
+
+  // Diagnostic des données financières
+  console.log("💰 [MemberDashboard] Finance Data:", financeData);
+  console.log("💰 [MemberDashboard] Emprunt Data:", financeData?.emprunt);
+  console.log("💰 [MemberDashboard] nombre_emprunts_total from backend:", financeData?.emprunt?.nombre_emprunts_total);
+  console.log("💰 [MemberDashboard] Loans count from transactions:", loansCountFromTransactions);
+
+  // Utiliser le backend en priorité, sinon compter depuis les transactions
+  const totalLoansCount = financeData?.emprunt?.nombre_emprunts_total || loansCountFromTransactions;
+  const memberNumber = member?.id || "---";
+
+  // 🔼 MOVED LOGIC END 🔼
+
+  if (isDataLoading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <LinearGradient colors={[COLORS.primaryLight, COLORS.surface]} style={styles.loadingGradient}>
+          <Animated.View style={styles.loadingContent}>
+            <Ionicons name="wallet-outline" size={56} color={COLORS.primary} />
+            <Text style={styles.loadingText}>Chargement de votre espace...</Text>
+          </Animated.View>
+        </LinearGradient>
+      </View>
+    );
+  }
+
+  if (error || !member) {
+    return (
+      <View style={styles.errorContainer}>
+        <LinearGradient colors={['#FEF2F2', '#FFFFFF']} style={styles.errorGradient}>
+          <View style={styles.errorIconContainer}>
+            <Ionicons name="alert-circle-outline" size={64} color={COLORS.error} />
+          </View>
+          <Text style={styles.errorTitle}>Oups ! Une erreur s'est produite</Text>
+          <Text style={styles.errorText}>
+            Nous ne parvenons pas à récupérer vos informations. Vérifiez votre connexion.
+          </Text>
+          <TouchableOpacity onPress={() => refetch()} style={styles.retryButton}>
+            <Ionicons name="refresh" size={20} color="white" />
+            <Text style={styles.retryText}>Réessayer</Text>
+          </TouchableOpacity>
+        </LinearGradient>
+      </View>
+    );
+  }
+
+  // --- 5. Main Render ---
+  return (
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor="#1E40AF" translucent />
+      <View style={styles.backgroundDecorator} />
+
+      {/* Header amélioré */}
+      <ScreenHeader
+        title={`Bonjour, ${firstName} 👋`}
+        colors={['#1e3a8a', '#3b82f6']}
+        showBackButton={false}
+        rightComponent={
+          <View style={styles.headerActions}>
+            <TouchableOpacity
+              style={styles.headerIconBtn}
+              onPress={handleNotificationsPress}
+            >
+              <Ionicons name="notifications-outline" size={24} color="white" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.headerIconBtn, styles.profileBtn]}
+              onPress={handleProfilePress}
+            >
+              {user?.avatar ? (
+                <Image source={{ uri: user.avatar }} style={styles.profileImage} />
+              ) : (
+                <Ionicons name="person" size={20} color="#1e3a8a" />
+              )}
+            </TouchableOpacity>
+          </View>
+        }
+      >
+<<<<<<< HEAD
+        <View style={styles.headerContent}>
+          <View style={styles.headerTop}>
+            <View style={styles.welcomeSection}>
+              <Text style={styles.welcomeText}>Bonjour,</Text>
+              <Text style={styles.userName}>{firstName} 👋</Text>
+            </View>
+
+            <View style={styles.headerActions}>
+              <TouchableOpacity style={styles.headerIconBtn} onPress={handleNotificationsPress}>
+                <Ionicons name="notifications-outline" size={24} color="white" />
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.headerIconBtn, styles.profileBtn]} onPress={handleProfilePress}>
+                {user?.avatar ? (
+                  <Image source={{ uri: user.avatar }} style={styles.profileImage} />
+                ) : (
+                  <Ionicons name="person" size={20} color="#1e3a8a" />
+                )}
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View style={styles.globalStatusContainer}>
+            <StatusBadge status={isEnRegle} type="global" />
+            <Text style={styles.memberNumber}>N° {memberNumber}</Text>
+          </View>
+--------- REMOTE ---------
+<View style={styles.globalStatusContainer}>
+          <StatusBadge status={isEnRegle} type="global" />
+          <Text style={styles.memberNumber}>N° {memberNumber}</Text>
+======================
+
+Conflict 4:
+--------- HEAD ---------
+<FinancialCard
+              title="Dette"
+              value={formatMoney(montantEmprunt)}
+              subtitle={empruntEnCours ? "En cours" : "Aucune dette"}
+              icon="open-outline"
+              color="#DC2626"
+              style={styles.cardHalf}
+            />
+          </View>
+
+          {/* Ligne 2: Inscription et Solidarité */}
+          <View style={styles.cardsRow}>
+            <FinancialCard
+              title="Inscription"
+              value={formatMoney(payeInscription)}
+              subtitle={`sur ${formatMoney(totalInscription)}`}
+              icon="school"
+              color={payeInscription >= totalInscription ? "#10B981" : "#F59E0B"}
+              progress={inscriptionProgress}
+              style={styles.cardHalf}
+            />
+
+            <FinancialCard
+              title="Solidarité"
+              value={isExemptFromSolidarity ? "Exempté" : formatMoney(solidariteTotal)}
+              subtitle={isExemptFromSolidarity ? "Nouveau membre" : `sur ${formatMoney(montantSolidariteAttendu)}`}
+              icon="people"
+              color={safeFinanceData?.solidarite?.solidarite_a_jour || isExemptFromSolidarity ? "#10B981" : "#F59E0B"}
+              style={styles.cardHalf}
+              progress={solidarityProgress}
+            />
+          </View>
+--------- REMOTE ---------
+<FinancialCard
+            title="Inscription"
+            value={formatMoney(payeInscription)}
+            subtitle={`sur ${formatMoney(totalInscription)}`}
+            icon="school"
+            color={getProgressColor(inscriptionProgress)}
+            progress={inscriptionProgress}
+            style={styles.cardSmall}
+          />
+
+          <FinancialCard
+            title="Solidarité"
+            value={isExemptFromSolidarity ? "Exempté" : formatMoney(solidariteTotal)}
+            subtitle={isExemptFromSolidarity ? "Nouveau membre" : `sur ${formatMoney(montantSolidariteAttendu)}`}
+            icon="people"
+            color={isExemptFromSolidarity ? "#10B981" : getProgressColor(solidarityProgress)}
+            style={styles.cardSmall}
+            progress={solidarityProgress}
+          />
+======================
+
+Conflict 5:
+--------- HEAD ---------
+{session && (
+                <View style={[
+                  styles.detectedStatusBadge,
+                  {
+                    backgroundColor:
+                      session.detectedStatus === 'EN_COURS' ? COLORS.success + '20' :
+                        session.detectedStatus === 'EN_ATTENTE' ? COLORS.warning + '20' :
+                          COLORS.textLight + '20'
+                  }
+                ]}>
+                  <Text style={[
+                    styles.detectedStatusText,
+--------- REMOTE ---------
+{session && (() => {
+                // 🔍 Diagnostic du statut de session
+                console.log("📅 [Session Status] session.inProgress:", session.inProgress);
+                console.log("📅 [Session Status] session.status:", session.status);
+                console.log("📅 [Session Status] session.statut:", session.statut);
+                console.log("📅 [Session Status] session.is_en_cours:", session.is_en_cours);
+                console.log("📅 [Session Status] Full session object:", session);
+
+                // Déterminer le statut avec plusieurs fallbacks
+                const isActive = session.inProgress === true ||
+                  session.is_en_cours === true ||
+                  session.status === 'EN_COURS' ||
+                  session.status === 'IN_PROGRESS' || // ✅ Valeur anglaise du backend
+                  session.statut === 'EN_COURS';
+
+                const isPending = session.status === 'EN_ATTENTE' ||
+                  session.status === 'PENDING' // ✅ Valeur anglaise du backend;
+
+                console.log("📅 [Session Status] Computed - isActive:", isActive, "isPending:", isPending);
+
+                return (
+                  <View style={[
+                    styles.detectedStatusBadge,
+======================
+
+Conflict 6:
+--------- HEAD ---------
+});
+--------- REMOTE ---------
+// Borrowing Grid Styles
+  borrowingGridContainer: {
+    marginBottom: 24,
+    gap: 10,
+  },
+  gridCard: {
+    backgroundColor: 'white',
+    borderRadius: 16,
+    padding: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    elevation: 2,
+    shadowColor: '#8B5CF6',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
+  },
+  gridCardLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    gap: 12,
+  },
+  gridCardInfo: {
+    flex: 1,
+  },
+  gridLabel: {
+    fontSize: 13,
+    color: '#6B7280',
+    fontWeight: '500',
+    lineHeight: 18,
+  },
+  gridCardRight: {
+    alignItems: 'flex-end',
+  },
+  gridMultiplier: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#8B5CF6',
+    marginBottom: 2,
+  },
+  gridPlafond: {
+    fontSize: 11,
+    color: '#9CA3AF',
+    fontWeight: '500',
+  },
+  emptyGridCard: {
+    backgroundColor: 'white',
+    borderRadius: 16,
+    padding: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    borderStyle: 'dashed',
+  },
+  emptyGridText: {
+    marginTop: 12,
+    fontSize: 14,
+    color: '#9CA3AF',
+    fontWeight: '500',
+  },
+
+  // 🆕 Modal Styles
+  modalOverlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
+  modalContainer: {
+    backgroundColor: 'white',
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
+    height: '75%',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 20,
+    overflow: 'hidden',
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 24,
+    paddingVertical: 20,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: 'white',
+  },
+  closeButton: {
+    padding: 4,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderRadius: 20,
+  },
+  modalContent: {
+    flex: 1,
+    padding: 24,
+  },
+  modalDescription: {
+    fontSize: 15,
+    color: '#4B5563',
+    lineHeight: 22,
+    marginBottom: 24,
+  },
+  assistanceItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F9FAFB',
+    padding: 16,
+    borderRadius: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
+  },
+  assistanceIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+  assistanceInfo: {
+    flex: 1,
+  },
+  assistanceName: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#1F2937',
+    marginBottom: 2,
+  },
+  assistanceDesc: {
+    fontSize: 12,
+    color: '#6B7280',
+  },
+  assistanceAmount: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#DB2777',
+  },
+  infoBox: {
+    flexDirection: 'row',
+    backgroundColor: '#EFF6FF',
+    padding: 16,
+    borderRadius: 12,
+    marginTop: 16,
+    marginBottom: 32,
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+    gap: 12,
+  },
+  infoBoxText: {
+    flex: 1,
+    fontSize: 13,
+    color: '#1E40AF',
+    lineHeight: 20,
+  },
+  // Inscription Specific
+  balanceCard: {
+    alignItems: 'center',
+    backgroundColor: '#FFFBEB',
+    padding: 24,
+    borderRadius: 24,
+    marginBottom: 24,
+    borderWidth: 1,
+    borderColor: '#FCD34D',
+  },
+  balanceLabel: {
+    fontSize: 14,
+    color: '#B45309',
+    fontWeight: '600',
+    marginBottom: 8,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+  },
+  balanceAmount: {
+    fontSize: 32,
+    fontWeight: '800',
+    color: '#D97706',
+    marginBottom: 16,
+  },
+  progressBarContainer: {
+    width: '100%',
+    height: 8,
+    backgroundColor: '#FDE68A',
+    borderRadius: 4,
+    marginBottom: 8,
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: '100%',
+    borderRadius: 4,
+  },
+  progressLabel: {
+    fontSize: 13,
+    color: '#B45309',
+    fontWeight: '500',
+  },
+  detailRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  detailLabel: {
+    fontSize: 15,
+    color: '#6B7280',
+  },
+  detailValue: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#1F2937',
+  },
+  modalFooter: {
+    padding: 24,
+    borderTopWidth: 1,
+    borderTopColor: '#F3F4F6',
+  },
+  primaryButton: {
+    backgroundColor: '#F59E0B',
+    paddingVertical: 16,
+    borderRadius: 16,
+    alignItems: 'center',
+    shadowColor: '#F59E0B',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  primaryButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+});
+======================
+

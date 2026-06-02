@@ -1,0 +1,90 @@
+src/components/ChatbotFAB.tsx(26,25): error TS2769: No overload matches this call.
+  Argument of type '[string]' is not assignable to parameter of type 'never'.
+  Overload 2 of 2, '(options: never): void', gave the following error.
+    Argument of type '"Chatbot"' is not assignable to parameter of type 'never'.
+src/context/AppContext.tsx(76,23): error TS2345: Argument of type 'Transaction[]' is not assignable to parameter of type 'SetStateAction<Transaction[]>'.
+  Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction[]' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction[]'.
+    Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction'.
+      Types of property 'transactionType' are incompatible.
+        Type '"INSCRIPTION" | "SOLIDARITE" | "EPARGNE" | "EMPRUNT" | "REMBOURSEMENT" | "ASSISTANCE" | "RENFOUlEMENT"' is not assignable to type 'TransactionType'.
+          Type '"REMBOURSEMENT"' is not assignable to type 'TransactionType'. Did you mean '"REMBOURSSEMENT"'?
+src/hooks/useChatbot.ts(112,34): error TS2551: Property 'solidarityAmount' does not exist on type 'MutuelleConfig'. Did you mean 'solidarityFeeAmount'?
+src/hooks/useTransaction.ts(11,9): error TS2769: No overload matches this call.
+  Overload 1 of 3, '(options: DefinedInitialDataOptions<Transaction[], Error, Transaction[], readonly unknown[]>, queryClient?: QueryClient | undefined): DefinedUseQueryResult<...>', gave the following error.
+    Type '() => Promise<Transaction[]>' is not assignable to type 'QueryFunction<Transaction[], readonly unknown[]>'.
+      Type 'Promise<Transaction[]>' is not assignable to type 'Transaction[] | Promise<Transaction[]>'.
+        Type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction[]>' is not assignable to type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction[]>'.
+          Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction[]' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction[]'.
+            Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction'.
+              Types of property 'transactionType' are incompatible.
+                Type '"INSCRIPTION" | "SOLIDARITE" | "EPARGNE" | "EMPRUNT" | "REMBOURSEMENT" | "ASSISTANCE" | "RENFOUlEMENT"' is not assignable to type 'TransactionType'.
+                  Type '"REMBOURSEMENT"' is not assignable to type 'TransactionType'. Did you mean '"REMBOURSSEMENT"'?
+  Overload 2 of 3, '(options: UndefinedInitialDataOptions<Transaction[], Error, Transaction[], readonly unknown[]>, queryClient?: QueryClient | undefined): UseQueryResult<...>', gave the following error.
+    Type '() => Promise<Transaction[]>' is not assignable to type 'unique symbol | QueryFunction<Transaction[], readonly unknown[], never> | undefined'.
+      Type '() => Promise<Transaction[]>' is not assignable to type 'QueryFunction<Transaction[], readonly unknown[], never>'.
+        Type 'Promise<Transaction[]>' is not assignable to type 'Transaction[] | Promise<Transaction[]>'.
+          Type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction[]>' is not assignable to type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction[]>'.
+            Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction[]' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction[]'.
+              Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction'.
+                Types of property 'transactionType' are incompatible.
+                  Type '"INSCRIPTION" | "SOLIDARITE" | "EPARGNE" | "EMPRUNT" | "REMBOURSEMENT" | "ASSISTANCE" | "RENFOUlEMENT"' is not assignable to type 'TransactionType'.
+                    Type '"REMBOURSEMENT"' is not assignable to type 'TransactionType'. Did you mean '"REMBOURSSEMENT"'?
+  Overload 3 of 3, '(options: UseQueryOptions<Transaction[], Error, Transaction[], readonly unknown[]>, queryClient?: QueryClient | undefined): UseQueryResult<...>', gave the following error.
+    Type '() => Promise<Transaction[]>' is not assignable to type 'unique symbol | QueryFunction<Transaction[], readonly unknown[], never> | undefined'.
+      Type '() => Promise<Transaction[]>' is not assignable to type 'QueryFunction<Transaction[], readonly unknown[], never>'.
+        Type 'Promise<Transaction[]>' is not assignable to type 'Transaction[] | Promise<Transaction[]>'.
+          Type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction[]>' is not assignable to type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction[]>'.
+            Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction[]' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction[]'.
+              Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction'.
+                Types of property 'transactionType' are incompatible.
+                  Type '"INSCRIPTION" | "SOLIDARITE" | "EPARGNE" | "EMPRUNT" | "REMBOURSEMENT" | "ASSISTANCE" | "RENFOUlEMENT"' is not assignable to type 'TransactionType'.
+                    Type '"REMBOURSEMENT"' is not assignable to type 'TransactionType'. Did you mean '"REMBOURSSEMENT"'?
+src/hooks/useTransaction.ts(21,9): error TS2769: No overload matches this call.
+  Overload 1 of 3, '(options: DefinedInitialDataOptions<Transaction, Error, Transaction, readonly unknown[]>, queryClient?: QueryClient | undefined): DefinedUseQueryResult<...>', gave the following error.
+    Type '() => Promise<Transaction>' is not assignable to type 'QueryFunction<Transaction, readonly unknown[]>'.
+      Type 'Promise<Transaction>' is not assignable to type 'Transaction | Promise<Transaction>'.
+        Type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction>' is not assignable to type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction>'.
+          Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction'.
+            Types of property 'transactionType' are incompatible.
+              Type '"INSCRIPTION" | "SOLIDARITE" | "EPARGNE" | "EMPRUNT" | "REMBOURSEMENT" | "ASSISTANCE" | "RENFOUlEMENT"' is not assignable to type 'TransactionType'.
+                Type '"REMBOURSEMENT"' is not assignable to type 'TransactionType'. Did you mean '"REMBOURSSEMENT"'?
+  Overload 2 of 3, '(options: UndefinedInitialDataOptions<Transaction, Error, Transaction, readonly unknown[]>, queryClient?: QueryClient | undefined): UseQueryResult<...>', gave the following error.
+    Type '() => Promise<Transaction>' is not assignable to type 'unique symbol | QueryFunction<Transaction, readonly unknown[], never> | undefined'.
+      Type '() => Promise<Transaction>' is not assignable to type 'QueryFunction<Transaction, readonly unknown[], never>'.
+        Type 'Promise<Transaction>' is not assignable to type 'Transaction | Promise<Transaction>'.
+          Type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction>' is not assignable to type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction>'.
+            Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction'.
+              Types of property 'transactionType' are incompatible.
+                Type '"INSCRIPTION" | "SOLIDARITE" | "EPARGNE" | "EMPRUNT" | "REMBOURSEMENT" | "ASSISTANCE" | "RENFOUlEMENT"' is not assignable to type 'TransactionType'.
+                  Type '"REMBOURSEMENT"' is not assignable to type 'TransactionType'. Did you mean '"REMBOURSSEMENT"'?
+  Overload 3 of 3, '(options: UseQueryOptions<Transaction, Error, Transaction, readonly unknown[]>, queryClient?: QueryClient | undefined): UseQueryResult<...>', gave the following error.
+    Type '() => Promise<Transaction>' is not assignable to type 'unique symbol | QueryFunction<Transaction, readonly unknown[], never> | undefined'.
+      Type '() => Promise<Transaction>' is not assignable to type 'QueryFunction<Transaction, readonly unknown[], never>'.
+        Type 'Promise<Transaction>' is not assignable to type 'Transaction | Promise<Transaction>'.
+          Type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction>' is not assignable to type 'Promise<import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction>'.
+            Type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/index").Transaction' is not assignable to type 'import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/src/types/transaction.types").Transaction'.
+              Types of property 'transactionType' are incompatible.
+                Type '"INSCRIPTION" | "SOLIDARITE" | "EPARGNE" | "EMPRUNT" | "REMBOURSEMENT" | "ASSISTANCE" | "RENFOUlEMENT"' is not assignable to type 'TransactionType'.
+                  Type '"REMBOURSEMENT"' is not assignable to type 'TransactionType'. Did you mean '"REMBOURSSEMENT"'?
+src/navigation/MemberNavigator.tsx(64,21): error TS7006: Parameter 'props' implicitly has an 'any' type.
+src/screens/admin/AdminDashboardScreen.tsx(114,7): error TS2367: This comparison appears to be unintentional because the types '"TERMINEE" | undefined' and '"IN_PROGRESS"' have no overlap.
+src/screens/admin/AdminDashboardScreen.tsx(124,7): error TS2367: This comparison appears to be unintentional because the types 'SessionStatus | undefined' and '"EN_ATTENTE"' have no overlap.
+src/screens/admin/AdminDashboardScreen.tsx(374,35): error TS2339: Property 'role' does not exist on type '{ id: number; firstname: string; lastname: string; phone: string | null; avatar: string | null; pin: string; active: boolean; }'.
+src/screens/admin/InscriptionsScreen.tsx(1211,35): error TS2339: Property 'role' does not exist on type '{ id: number; firstname: string; lastname: string; phone: string | null; avatar: string | null; pin: string; active: boolean; }'.
+src/screens/admin/SettingsScreen.tsx(49,35): error TS2339: Property 'role' does not exist on type '{ id: number; firstname: string; lastname: string; phone: string | null; avatar: string | null; pin: string; active: boolean; }'.
+src/screens/admin/SettingsScreen.tsx(229,29): error TS2339: Property 'editButton' does not exist on type '{ dashboardHeader: { width: "100%"; backgroundColor: string; }; headerGradientBg: { paddingTop: number; paddingHorizontal: number; paddingBottom: number; borderBottomLeftRadius: number; borderBottomRightRadius: number; ... 4 more ...; elevation: number; }; ... 89 more ...; completedHeaderText: { ...; }; }'.
+src/screens/admin/SettingsScreen_backup.tsx(212,13): error TS2551: Property 'solidarityAmount' does not exist on type 'MutuelleConfig'. Did you mean 'solidarityFeeAmount'?
+src/screens/admin/SettingsScreen_backup.tsx(225,34): error TS2551: Property 'solidarityAmount' does not exist on type 'MutuelleConfig'. Did you mean 'solidarityFeeAmount'?
+src/screens/admin/SettingsScreen_backup.tsx(235,35): error TS2551: Property 'solidarityAmount' does not exist on type 'MutuelleConfig'. Did you mean 'solidarityFeeAmount'?
+src/screens/admin/SettingsScreen_backup.tsx(246,9): error TS2561: Object literal may only specify known properties, but 'solidarityAmount' does not exist in type 'Partial<MutuelleConfig>'. Did you mean to write 'solidarityFeeAmount'?
+src/screens/admin/SettingsScreen_backup.tsx(791,31): error TS2551: Property 'solidarityAmount' does not exist on type 'MutuelleConfig'. Did you mean 'solidarityFeeAmount'?
+src/screens/admin/SolidarityScreen.tsx(95,35): error TS2339: Property 'role' does not exist on type '{ id: number; firstname: string; lastname: string; phone: string | null; avatar: string | null; pin: string; active: boolean; }'.
+src/screens/member/MemberHistoryScreen.tsx(675,28): error TS2339: Property 'filter' does not exist on type 'NonNullable<NoInfer<TQueryFnData>>'.
+src/screens/member/MemberHistoryScreen.tsx(675,35): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/screens/member/MemberHistoryScreen.tsx(763,14): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/screens/member/MemberHistoryScreen.tsx(763,17): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/screens/member/MemberHistoryScreen.tsx(772,34): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/screens/member/MemberHistoryScreen.tsx(778,34): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/services/dashboard.service.ts(111,9): error TS2353: Object literal may only specify known properties, and 'cumul_total_epargnes' does not exist in type '{ nombre_membres: number; total_epargne: number; }'.
+src/services/dashboard.service.ts(137,36): error TS2353: Object literal may only specify known properties, and 'cumul_total_epargnes' does not exist in type '{ nombre_membres: number; total_epargne: number; }'.
+src/services/member.service.ts(111,30): error TS2339: Property 'EncodingType' does not exist on type 'typeof import("/home/ahmed-jalil/T\u00E9l\u00E9chargements/MUTUELLE_MOBILE_FRONTEND_2025/node_modules/expo-file-system/build/index")'.
